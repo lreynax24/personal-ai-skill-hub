@@ -1,4 +1,5 @@
 from .intent_extraction import extract_intent
+from .relevance_scoring import score_relevance
 from .book_search import search_books
 from .adjacent_topic_generation import generate_adjacent_topics
 from .serendipity_generation import generate_wild_card
@@ -10,6 +11,7 @@ from .book_ranking import rank_books
 from .recommendation_summary import build_recommendation
 
 __all__ = [
+    "score_relevance",
     "extract_intent",
     "search_books",
     "generate_adjacent_topics",

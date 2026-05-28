@@ -7,6 +7,7 @@ from schemas.book import Book
 from schemas.intent import Intent
 from skills import (
     extract_intent,
+    score_relevance,
     search_books,
     generate_adjacent_topics,
     generate_wild_card,
@@ -63,8 +64,9 @@ class BookScout:
         if wild_card:
             all_candidates.append(wild_card)
 
-        # Cap before enrichment: keep at most 20 books with descriptions
-        to_enrich = [b for b in all_candidates if b.description][:20]
+        # Score relevance and keep the best 20 before enrichment
+        self._log("Scoring relevance...")
+        to_enrich = score_relevance(all_candidates, intent, top_n=20)
         self._log(f"Enriching top {len(to_enrich)} candidates...")
         self._enrich_candidates(to_enrich, intent)
 
