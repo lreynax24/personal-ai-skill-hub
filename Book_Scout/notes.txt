@@ -1,0 +1,4 @@
+- Why was the md file not created?
+- What do we need to start using this tool with Amazon?
+- do we want the agent to have a memory?
+- Sentences are too long!!!, change lenght

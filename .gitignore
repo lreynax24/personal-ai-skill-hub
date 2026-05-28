@@ -1,0 +1,17 @@
+# Environment — never commit API keys
+.env
+
+# Personal files
+Book_Scout/prompt.txt
+Book_Scout/logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store
